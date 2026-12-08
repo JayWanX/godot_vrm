@@ -16,7 +16,7 @@ func _init(p_skeleton: Skeleton3D) -> void:
     has_simulation = ClassDB.class_exists(&"VRMSpringBoneSimulation")
     if not has_simulation:
         VRMLogger.error(
-            "vrm_spring_bone_adapter.gd", "VRMSpringBoneSimulation GDExtension not found!"
+            "vrm_spring_bone_adapter.gd", "VRMSpringBoneSimulation native module class not found!"
         )
 
 
