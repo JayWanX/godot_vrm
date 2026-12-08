@@ -1,10 +1,9 @@
 #ifndef SPRING_BONE_PHYSICS_H
 #define SPRING_BONE_PHYSICS_H
 
-#include <godot_cpp/variant/quaternion.hpp>
-#include <godot_cpp/variant/vector3.hpp>
+#include "core/math/quaternion.h"
+#include "core/math/vector3.h"
 
-namespace godot {
 
 namespace SpringBonePhysics {
 
@@ -36,6 +35,5 @@ Quaternion compute_bone_rotation(const Vector3 &bone_axis,
 
 } // namespace SpringBonePhysics
 
-} // namespace godot
 
 #endif // SPRING_BONE_PHYSICS_H

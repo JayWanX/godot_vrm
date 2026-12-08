@@ -2,7 +2,6 @@
 
 #include "spring_bone_constants.h"
 
-namespace godot {
 namespace SpringBoneRuntime {
 std::vector<SpringBoneCollision::ColliderView> gather_collider_views(
     const SpringBoneTypes::Chain &chain,
@@ -55,4 +54,3 @@ void add_impact(std::vector<SpringBoneTypes::CollisionImpact> &impacts,
   }
 }
 } // namespace SpringBoneRuntime
-} // namespace godot

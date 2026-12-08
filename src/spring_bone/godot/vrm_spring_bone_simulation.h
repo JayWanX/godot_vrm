@@ -3,20 +3,18 @@
 
 #include "spring_bone_types.h"
 
-#include <godot_cpp/classes/ref.hpp>
-#include <godot_cpp/classes/skeleton_modifier3d.hpp>
-#include <godot_cpp/variant/array.hpp>
-#include <godot_cpp/variant/color.hpp>
-#include <godot_cpp/variant/quaternion.hpp>
-#include <godot_cpp/variant/transform3d.hpp>
-#include <godot_cpp/variant/vector3.hpp>
+#include "core/object/ref_counted.h"
+#include "scene/3d/skeleton_modifier_3d.h"
+#include "core/variant/array.h"
+#include "core/math/color.h"
+#include "core/math/quaternion.h"
+#include "core/math/transform_3d.h"
+#include "core/math/vector3.h"
 
 #include <vector>
 
-namespace godot {
 class CapsuleShape3D;
 class Object;
-class PhysicsShapeQueryParameters3D;
 class Skeleton3D;
 
 class VRMSpringBoneSimulation : public SkeletonModifier3D {
@@ -77,7 +75,7 @@ public:
                          float p_hit_radius_multiplier = 1.0f,
                          float p_body_collider_radius_multiplier = 1.0f);
   void step_simulation();
-  void _process_modification() override;
+  void _process_modification(double p_delta) override;
 
   int get_chain_count() const;
   int get_joint_count(int p_chain_idx) const;
@@ -175,11 +173,10 @@ private:
                                  float &out_contact_t,
                                  Vector3 &out_impact_point_world);
 
+  // 环境碰撞查询复用的胶囊形状（形状 RID 缓存，避免每帧重建）。
   Ref<CapsuleShape3D> env_query_shape;
-  Ref<PhysicsShapeQueryParameters3D> env_query_params;
 };
 
-} // namespace godot
 
 VARIANT_ENUM_CAST(VRMSpringBoneSimulation::GizmoDisplayMode);
 

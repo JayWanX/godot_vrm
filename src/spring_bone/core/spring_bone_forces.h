@@ -3,13 +3,12 @@
 
 #include "spring_bone_types.h"
 
-#include <godot_cpp/variant/quaternion.hpp>
-#include <godot_cpp/variant/transform3d.hpp>
-#include <godot_cpp/variant/vector3.hpp>
+#include "core/math/quaternion.h"
+#include "core/math/transform_3d.h"
+#include "core/math/vector3.h"
 
 #include <cstddef>
 
-namespace godot {
 namespace SpringBoneForces {
 struct JointForces {
   float stiffness = 0.0f;
@@ -40,6 +39,5 @@ JointForces compute_joint_forces(const SpringBoneTypes::Chain &chain,
                                  const SpringBoneTypes::Joint &joint,
                                  const ForceContext &context);
 } // namespace SpringBoneForces
-} // namespace godot
 
 #endif // SPRING_BONE_FORCES_H

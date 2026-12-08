@@ -3,9 +3,8 @@
 
 #include "spring_bone_types.h"
 
-#include <godot_cpp/classes/skeleton3d.hpp>
+#include "scene/3d/skeleton_3d.h"
 
-namespace godot {
 namespace SpringBoneUtil {
 
 // Compute center transform based on chain config and simulation space mode.
@@ -42,6 +41,5 @@ static inline Vector3 joint_param_vec(const std::vector<Vector3> &arr,
 }
 
 } // namespace SpringBoneUtil
-} // namespace godot
 
 #endif // SPRING_BONE_UTIL_H

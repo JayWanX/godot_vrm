@@ -1,8 +1,7 @@
 #include "spring_bone_collision.h"
 
-#include <godot_cpp/core/math.hpp>
+#include "core/math/math_funcs.h"
 
-namespace godot {
 
 namespace SpringBoneCollision {
 
@@ -78,5 +77,3 @@ Vector3 resolve_all_colliders(const Vector3 &tail, const Vector3 &origin,
 }
 
 } // namespace SpringBoneCollision
-
-} // namespace godot

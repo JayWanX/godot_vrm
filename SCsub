@@ -1,0 +1,33 @@
+#!/usr/bin/env python
+
+# SCons 构建入口：把 vrm 模块的所有源文件登记进 Godot 构建系统。
+# 注：Import / env / env_modules 均为 SCons 运行时注入的全局，整文件静默该误报。
+# pyright: reportUndefinedVariable = none
+
+Import("env")
+Import("env_modules")
+
+# 克隆一份模块专用环境，避免污染共用环境配置。
+env_vrm = env_modules.Clone()
+
+# 把各源码目录加入头文件搜索路径：模块内部头文件互相以裸文件名包含
+# （如 "spring_bone_constants.h"、"vrm_spring_bone_simulation.h"），故每个目录都需登记。
+# 本模块位于 custom_modules / engine_modules 下，故用 Dir() 取得绝对路径。
+env_vrm.Append(CPPPATH=[
+    Dir("src"),
+    Dir("src/constraints"),
+    Dir("src/spring_bone/core"),
+    Dir("src/spring_bone/godot"),
+    Dir("src/spring_bone/editor"),
+])
+
+# 逐目录显式登记源文件：SCons 的 Glob 不支持 `**` 递归通配。
+env_vrm.add_source_files(env.modules_sources, "src/constraints/*.cpp")
+env_vrm.add_source_files(env.modules_sources, "src/spring_bone/core/*.cpp")
+env_vrm.add_source_files(env.modules_sources, "src/spring_bone/godot/*.cpp")
+# gizmo 绘制没有编辑器依赖（仅 ImmediateMesh/Color），运行时类也会调用，故始终参与编译。
+env_vrm.add_source_files(env.modules_sources, "src/spring_bone/editor/*.cpp")
+
+# 根目录的 register_types.cpp 需单独登记（上面的通配不覆盖模块根目录，
+# 漏掉它会在引擎链接期报未定义符号）。
+env_vrm.add_source_files(env.modules_sources, "register_types.cpp")

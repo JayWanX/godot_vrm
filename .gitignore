@@ -29,3 +29,7 @@ data_*/
 
 # Local secrets for act
 .secrets
+
+# Python bytecode from config.py / SCsub
+__pycache__/
+*.pyc

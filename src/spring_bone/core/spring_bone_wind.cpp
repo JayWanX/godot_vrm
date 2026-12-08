@@ -1,8 +1,7 @@
 #include "spring_bone_wind.h"
 
-#include <godot_cpp/core/math.hpp>
+#include "core/math/math_funcs.h"
 
-namespace godot {
 
 namespace SpringBoneWind {
 
@@ -49,7 +48,7 @@ Vector3 compute_wind_force(const WindParams &params,
   if (params.gust_interval > 0.0f && params.gust_strength > 0.0f) {
     float gust_time = Math::fmod(time, params.gust_interval);
     if (gust_time < 1.0f) {
-      float gust_factor = Math::sin(gust_time * (float)Math_PI);
+      float gust_factor = Math::sin(gust_time * (float)Math::PI);
       force += wind_dir * params.gust_strength * gust_factor;
     }
   }
@@ -58,5 +57,3 @@ Vector3 compute_wind_force(const WindParams &params,
 }
 
 } // namespace SpringBoneWind
-
-} // namespace godot

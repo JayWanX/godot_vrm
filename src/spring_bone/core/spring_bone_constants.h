@@ -1,7 +1,6 @@
 #ifndef SPRING_BONE_CONSTANTS_H
 #define SPRING_BONE_CONSTANTS_H
 
-namespace godot {
 namespace SpringBoneConstants {
 
 constexpr float DEFAULT_BONE_LENGTH = 0.07f;
@@ -14,6 +13,5 @@ constexpr float IMPACT_FADE_DURATION = 1.0f;
 constexpr float ENV_SHAPE_MARGIN_FACTOR = 0.1f;
 
 } // namespace SpringBoneConstants
-} // namespace godot
 
 #endif // SPRING_BONE_CONSTANTS_H

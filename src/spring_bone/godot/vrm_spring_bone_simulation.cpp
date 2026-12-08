@@ -5,12 +5,11 @@
 #include "spring_bone_setup.h"
 #include "spring_bone_wind.h"
 
-#include <godot_cpp/classes/engine.hpp>
-#include <godot_cpp/classes/skeleton3d.hpp>
-#include <godot_cpp/core/class_db.hpp>
-#include <godot_cpp/variant/utility_functions.hpp>
+#include "core/config/engine.h"
+#include "scene/3d/skeleton_3d.h"
+#include "core/object/class_db.h"
+#include "core/variant/variant_utility.h"
 
-namespace godot {
 
 // ---------------------------------------------------------------------------
 // Binding
@@ -189,7 +188,10 @@ void VRMSpringBoneSimulation::update_parameters(
   body_collider_radius_multiplier = p_body_collider_radius_multiplier;
 }
 
-void VRMSpringBoneSimulation::step_simulation() { _process_modification(); }
+// 手动推进一步模拟：使用与引擎驱动相同的帧步长，保证手动调用与自动推进一致。
+void VRMSpringBoneSimulation::step_simulation() {
+  _process_modification(get_process_delta_time());
+}
 
 void VRMSpringBoneSimulation::setup(Array p_spring_bones,
                                     Array p_collider_groups) {
@@ -215,14 +217,17 @@ void VRMSpringBoneSimulation::setup(Array p_spring_bones,
 // ---------------------------------------------------------------------------
 // Simulation Entry Point
 // ---------------------------------------------------------------------------
-void VRMSpringBoneSimulation::_process_modification() {
+// 引擎驱动入口：p_delta 由 Skeleton3D::_process_modifiers() 传入。
+// 手动调用 step_simulation() 时同样走这里，此时 p_delta 为帧步长。
+void VRMSpringBoneSimulation::_process_modification(double p_delta) {
   Skeleton3D *skel = get_skeleton();
   if (!skel || !is_setup) {
     return;
   }
 
-  float delta = (float)get_process_delta_time();
+  float delta = (float)p_delta;
   if (delta <= 0.0001f) {
+    // 时间缩放为 0 表示暂停，不推进弹簧骨骼，避免静止时抖动累积。
     if (Engine::get_singleton()->get_time_scale() <= 0.0001) {
       return;
     }
@@ -323,5 +328,3 @@ void VRMSpringBoneSimulation::set_wind_frequency(float p_frequency) {
 float VRMSpringBoneSimulation::get_wind_frequency() const {
   return wind_frequency;
 }
-
-} // namespace godot

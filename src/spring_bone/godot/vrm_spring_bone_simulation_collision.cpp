@@ -3,10 +3,9 @@
 #include "spring_bone_constants.h"
 #include "spring_bone_runtime.h"
 
-#include <godot_cpp/classes/node3d.hpp>
-#include <godot_cpp/classes/skeleton3d.hpp>
+#include "scene/3d/node_3d.h"
+#include "scene/3d/skeleton_3d.h"
 
-namespace godot {
 void VRMSpringBoneSimulation::_update_colliders(Skeleton3D *skel) {
   Transform3D skel_global_inv = skel->get_global_transform().affine_inverse();
   for (auto &collider : all_colliders) {
@@ -121,4 +120,3 @@ void VRMSpringBoneSimulation::_resolve_angular_collisions(
     }
   }
 }
-} // namespace godot

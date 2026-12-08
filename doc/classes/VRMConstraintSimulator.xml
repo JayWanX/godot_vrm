@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="VRMConstraintSimulator" inherits="SkeletonModifier3D" api_type="core" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../doc/class.xsd">
+	<brief_description>
+		Applies VRM node constraints to the bones of a [Skeleton3D].
+	</brief_description>
+	<description>
+		Drives VRM 0.x / 1.0 node constraints (roll and aim) as a skeleton modifier, so constrained bones follow their source bones after animation is applied. Configure it once with [method setup] using the constraint descriptions resolved from the imported VRM file.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="setup">
+			<return type="void" />
+			<param index="0" name="constraints" type="Array" />
+			<description>
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="weight_multiplier" type="float" setter="set_weight_multiplier" getter="get_weight_multiplier" default="1.0">
+		</member>
+	</members>
+</class>

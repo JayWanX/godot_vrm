@@ -3,9 +3,8 @@
 
 #include "spring_bone_types.h"
 
-#include <godot_cpp/variant/array.hpp>
+#include "core/variant/array.h"
 
-namespace godot {
 class Node;
 class Skeleton3D;
 
@@ -25,6 +24,5 @@ void parse_spring_bones(const Array &p_spring_bones,
 
 } // namespace SpringBoneSetup
 
-} // namespace godot
 
 #endif // SPRING_BONE_SETUP_H

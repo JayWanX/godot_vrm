@@ -3,7 +3,6 @@
 #include "spring_bone_util.h"
 #include "spring_bone_wind.h"
 
-namespace godot {
 namespace SpringBoneForces {
 JointForces compute_joint_forces(const SpringBoneTypes::Chain &chain,
                                  size_t joint_index,
@@ -46,4 +45,3 @@ JointForces compute_joint_forces(const SpringBoneTypes::Chain &chain,
   return forces;
 }
 } // namespace SpringBoneForces
-} // namespace godot

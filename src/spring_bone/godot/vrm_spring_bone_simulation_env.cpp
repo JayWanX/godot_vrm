@@ -1,15 +1,14 @@
 #include "spring_bone_constants.h"
 #include "vrm_spring_bone_simulation.h"
 
-#include <godot_cpp/classes/capsule_shape3d.hpp>
-#include <godot_cpp/classes/collision_object3d.hpp>
-#include <godot_cpp/classes/physics_direct_space_state3d.hpp>
-#include <godot_cpp/classes/physics_shape_query_parameters3d.hpp>
-#include <godot_cpp/classes/skeleton3d.hpp>
-#include <godot_cpp/classes/world3d.hpp>
-#include <godot_cpp/core/math.hpp>
+#include "scene/resources/3d/capsule_shape_3d.h"
+#include "scene/3d/physics/collision_object_3d.h"
+#include "servers/physics_3d/physics_server_3d.h"
+#include "scene/3d/skeleton_3d.h"
+#include "scene/resources/3d/world_3d.h"
+#include "core/math/math_funcs.h"
+#include "core/templates/hash_set.h"
 
-namespace godot {
 
 // ---------------------------------------------------------------------------
 // Environment collision property accessors
@@ -76,20 +75,16 @@ void VRMSpringBoneSimulation::_query_game_object_collisions(
   if (Math::abs(axis.dot(Vector3(0, 1, 0))) > 0.9999f) {
     rot_basis = (axis.dot(Vector3(0, 1, 0)) > 0.0f)
                     ? Basis()
-                    : Basis(Vector3(1, 0, 0), Math_PI);
+                    : Basis(Vector3(1, 0, 0), Math::PI);
   } else {
     Vector3 rot_axis = Vector3(0, 1, 0).cross(axis).normalized();
     float rot_angle = Math::acos(Vector3(0, 1, 0).dot(axis));
     rot_basis = Basis(rot_axis, rot_angle);
   }
 
-  // Lazy-initialize the cached shape and parameters
+  // 缓存胶囊形状资源：形状 RID 复用，避免每帧重建。
   if (env_query_shape.is_null()) {
     env_query_shape.instantiate();
-  }
-  if (env_query_params.is_null()) {
-    env_query_params.instantiate();
-    env_query_params->set_shape(env_query_shape);
   }
 
   env_query_shape->set_radius(scaled_radius);
@@ -97,23 +92,27 @@ void VRMSpringBoneSimulation::_query_game_object_collisions(
   // For a swept sphere of length L, height must be L + 2R.
   env_query_shape->set_height(bone_length + scaled_radius * 2.0f);
 
-  env_query_params->set_transform(Transform3D(rot_basis, mid_point));
-  env_query_params->set_collision_mask(mask);
+  // 原生物理查询：直接构造 ShapeParameters，无需再经 GDScript 侧的查询参数对象。
+  PhysicsDirectSpaceState3D::ShapeParameters params;
+  params.shape_rid = env_query_shape->get_rid();
+  params.transform = Transform3D(rot_basis, mid_point);
+  params.collision_mask = mask;
 
   // Exclude the model's own collision objects
-  TypedArray<RID> exclude;
   Node *parent = skel->get_parent();
   if (parent) {
     CollisionObject3D *co = Object::cast_to<CollisionObject3D>(parent);
     if (co) {
-      exclude.push_back(co->get_rid());
+      params.exclude.insert(co->get_rid());
     }
   }
-  env_query_params->set_exclude(exclude);
 
-  TypedArray<Vector3> contacts =
-      space_state->collide_shape(env_query_params, 32);
-  if (contacts.size() < 2)
+  // 结果按"接触点对"写入定长缓冲：results[2i]=本方形状上的点，results[2i+1]=对方表面上的点。
+  Vector3 results[64];
+  int contact_count = 0;
+  bool collided =
+      space_state->collide_shape(params, results, 32, contact_count);
+  if (!collided || contact_count < 1)
     return;
 
   // Deepest penetration → push out to surface
@@ -121,9 +120,11 @@ void VRMSpringBoneSimulation::_query_game_object_collisions(
   Vector3 deepest_push;
   float bone_length_sq = bone_dir.length_squared();
 
-  for (int i = 0; i < contacts.size() - 1; i += 2) {
-    // contacts[i]=our shape, contacts[i+1]=collided surface
-    Vector3 push = Vector3(contacts[i + 1]) - Vector3(contacts[i]);
+  for (int i = 0; i < contact_count; i++) {
+    // results[2i]=our shape, results[2i+1]=collided surface
+    const Vector3 &contact_on_shape = results[i * 2];
+    const Vector3 &contact_on_surface = results[i * 2 + 1];
+    Vector3 push = contact_on_surface - contact_on_shape;
     float depth = push.length();
     if (depth > max_depth) {
       max_depth = depth;
@@ -131,7 +132,6 @@ void VRMSpringBoneSimulation::_query_game_object_collisions(
 
       // Calculate t: projection of contact point on shape onto the bone axis
       if (bone_length_sq > 1e-8f) {
-        Vector3 contact_on_shape = Vector3(contacts[i]);
         float t =
             (contact_on_shape - origin_world).dot(bone_dir) / bone_length_sq;
         out_t = CLAMP(t, 0.0f, 1.0f);
@@ -147,5 +147,3 @@ void VRMSpringBoneSimulation::_query_game_object_collisions(
     out_push = normal * (max_depth + margin);
   }
 }
-
-} // namespace godot

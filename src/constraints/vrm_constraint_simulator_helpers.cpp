@@ -1,9 +1,8 @@
 #include "vrm_constraint_simulator.h"
 
-#include <godot_cpp/classes/node3d.hpp>
-#include <godot_cpp/classes/skeleton3d.hpp>
+#include "scene/3d/node_3d.h"
+#include "scene/3d/skeleton_3d.h"
 
-namespace godot {
 Transform3D
 VRMConstraintSimulator::_get_posed_source_transform(const CPPConstraint &c) {
   if (c.source_bone == -1) {
@@ -98,4 +97,3 @@ VRMConstraintSimulator::_aim_get_rest_direction(const CPPConstraint &c,
     return Vector3();
   }
 }
-} // namespace godot

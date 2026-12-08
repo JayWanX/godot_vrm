@@ -4,11 +4,10 @@
 #include "spring_bone_collision.h"
 #include "spring_bone_types.h"
 
-#include <godot_cpp/variant/transform3d.hpp>
+#include "core/math/transform_3d.h"
 
 #include <vector>
 
-namespace godot {
 namespace SpringBoneRuntime {
 std::vector<SpringBoneCollision::ColliderView> gather_collider_views(
     const SpringBoneTypes::Chain &chain,
@@ -21,6 +20,5 @@ void age_impacts(std::vector<SpringBoneTypes::CollisionImpact> &impacts,
 void add_impact(std::vector<SpringBoneTypes::CollisionImpact> &impacts,
                 const Vector3 &position, const Vector3 &normal);
 } // namespace SpringBoneRuntime
-} // namespace godot
 
 #endif // SPRING_BONE_RUNTIME_H

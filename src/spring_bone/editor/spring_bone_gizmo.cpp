@@ -2,10 +2,9 @@
 #include "spring_bone_constants.h"
 #include "spring_bone_util.h"
 
-#include <godot_cpp/classes/mesh.hpp>
-#include <godot_cpp/core/math.hpp>
+#include "scene/resources/mesh.h"
+#include "core/math/math_funcs.h"
 
-namespace godot {
 
 namespace SpringBoneGizmo {
 
@@ -23,7 +22,7 @@ static void draw_wireframe_sphere(ImmediateMesh *mesh, const Vector3 &center,
     return;
   }
   const int step = 15;
-  const float sppi = 2.0f * (float)Math_PI / step;
+  const float sppi = 2.0f * (float)Math::PI / step;
   Basis bas;
 
   for (int axis = 0; axis < 3; ++axis) {
@@ -59,7 +58,7 @@ static void draw_wireframe_capsule(ImmediateMesh *mesh, const Vector3 &a,
     up = right.cross(dir).normalized();
 
     for (int i = 0; i < 4; ++i) {
-      float angle = i * Math_PI / 2.0f;
+      float angle = i * Math::PI / 2.0f;
       Vector3 offset =
           (right * Math::cos(angle) + up * Math::sin(angle)) * radius;
       draw_line(mesh, a + offset, b + offset, color);
@@ -161,5 +160,3 @@ void draw_gizmo(ImmediateMesh *mesh, Skeleton3D *skel,
 }
 
 } // namespace SpringBoneGizmo
-
-} // namespace godot

@@ -70,8 +70,10 @@ func _import_scene(path: String, flags: int, options: Dictionary) -> Object:
     state.set_meta(&"vrm_v1_rotate_180", true)
     state.set_meta(&"vrm_bone_rename", bone_rename)
     state.set_meta(&"vrm_skeleton_name", skeleton_name)
-    # HANDLE_BINARY_EMBED_AS_BASISU crashes on some files in 4.0 and 4.1
-    state.handle_binary_image = GLTFState.HANDLE_BINARY_EMBED_AS_UNCOMPRESSED # GLTFState.HANDLE_BINARY_EXTRACT_TEXTURES
+    # HANDLE_BINARY_IMAGE_MODE_EMBED_AS_BASISU crashes on some files in 4.0 and 4.1
+    # 4.7 起旧的非类型安全常量 HANDLE_BINARY_EMBED_AS_UNCOMPRESSED 属废弃 API
+    # （deprecated=no 构建下不存在），改用类型安全的 HandleBinaryImageMode 常量。
+    state.handle_binary_image_mode = GLTFState.HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED
     VRMLogger.info("import_vrm.gd", "_import_scene: importing %s" % path)
     var err = gltf.append_from_file(path, state, 8)
     if err != OK:

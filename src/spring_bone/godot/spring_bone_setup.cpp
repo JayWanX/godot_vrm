@@ -2,14 +2,11 @@
 #include "spring_bone_constants.h"
 #include "spring_bone_util.h"
 
-#include <godot_cpp/classes/node3d.hpp>
-#include <godot_cpp/classes/resource.hpp>
-#include <godot_cpp/classes/skeleton3d.hpp>
-#include <godot_cpp/variant/packed_float64_array.hpp>
-#include <godot_cpp/variant/packed_string_array.hpp>
-#include <godot_cpp/variant/packed_vector3_array.hpp>
+#include "scene/3d/node_3d.h"
+#include "core/io/resource.h"
+#include "scene/3d/skeleton_3d.h"
+#include "core/variant/variant.h"
 
-namespace godot {
 
 namespace SpringBoneSetup {
 
@@ -153,8 +150,9 @@ void parse_spring_bones(const Array &p_spring_bones,
         }
       }
 
-      joint.initial_transform =
-          skel->get_bone_global_pose_no_override(joint.bone_idx);
+      // 记录骨骼初始全局姿态。此处取绑定时（T-pose）的全局姿态，
+      // 不使用废弃的 global pose override 通道（deprecated=no 构建下该 API 不存在）。
+      joint.initial_transform = skel->get_bone_global_pose(joint.bone_idx);
       joint.global_pose = joint.initial_transform;
       joint.bone_axis = pos.normalized();
       joint.length = pos.length();
@@ -190,5 +188,3 @@ void parse_spring_bones(const Array &p_spring_bones,
 }
 
 } // namespace SpringBoneSetup
-
-} // namespace godot

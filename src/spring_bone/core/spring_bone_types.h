@@ -1,15 +1,14 @@
 #ifndef SPRING_BONE_TYPES_H
 #define SPRING_BONE_TYPES_H
 
-#include <godot_cpp/classes/node3d.hpp>
-#include <godot_cpp/variant/color.hpp>
-#include <godot_cpp/variant/transform3d.hpp>
-#include <godot_cpp/variant/vector3.hpp>
+#include "scene/3d/node_3d.h"
+#include "core/math/color.h"
+#include "core/math/transform_3d.h"
+#include "core/math/vector3.h"
 
 #include <cstdint>
 #include <vector>
 
-namespace godot {
 namespace SpringBoneTypes {
 struct Joint {
   int bone_idx = -1;
@@ -69,6 +68,5 @@ struct Chain {
   uint32_t environment_collision_mask = 1;
 };
 } // namespace SpringBoneTypes
-} // namespace godot
 
 #endif // SPRING_BONE_TYPES_H

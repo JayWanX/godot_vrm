@@ -1,9 +1,8 @@
 #include "vrm_constraint_simulator.h"
 
-#include <godot_cpp/core/class_db.hpp>
-#include <godot_cpp/core/math.hpp>
+#include "core/object/class_db.h"
+#include "core/math/math_funcs.h"
 
-namespace godot {
 
 void VRMConstraintSimulator::_bind_methods() {
   ClassDB::bind_method(D_METHOD("setup", "constraints"),
@@ -57,7 +56,7 @@ void VRMConstraintSimulator::setup(Array p_constraints) {
   is_setup = true;
 }
 
-void VRMConstraintSimulator::_process_modification() {
+void VRMConstraintSimulator::_process_modification(double p_delta) {
   Skeleton3D *skel = get_skeleton();
   if (!skel || !is_setup) {
     return;
@@ -136,5 +135,3 @@ void VRMConstraintSimulator::_process_modification() {
     }
   }
 }
-
-} // namespace godot

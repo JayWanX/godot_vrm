@@ -1,20 +1,19 @@
 #ifndef VRM_CONSTRAINT_SIMULATOR_H
 #define VRM_CONSTRAINT_SIMULATOR_H
 
-#include <godot_cpp/classes/node3d.hpp>
-#include <godot_cpp/classes/resource.hpp>
-#include <godot_cpp/classes/skeleton3d.hpp>
-#include <godot_cpp/classes/skeleton_modifier3d.hpp>
-#include <godot_cpp/variant/array.hpp>
-#include <godot_cpp/variant/node_path.hpp>
-#include <godot_cpp/variant/quaternion.hpp>
-#include <godot_cpp/variant/string_name.hpp>
-#include <godot_cpp/variant/transform3d.hpp>
-#include <godot_cpp/variant/vector3.hpp>
+#include "scene/3d/node_3d.h"
+#include "core/io/resource.h"
+#include "scene/3d/skeleton_3d.h"
+#include "scene/3d/skeleton_modifier_3d.h"
+#include "core/variant/array.h"
+#include "core/string/node_path.h"
+#include "core/math/quaternion.h"
+#include "core/string/string_name.h"
+#include "core/math/transform_3d.h"
+#include "core/math/vector3.h"
 
 #include <vector>
 
-namespace godot {
 
 class VRMConstraintSimulator : public SkeletonModifier3D {
   GDCLASS(VRMConstraintSimulator, SkeletonModifier3D);
@@ -76,7 +75,7 @@ public:
     weight_multiplier = p_multiplier;
   }
   float get_weight_multiplier() const { return weight_multiplier; }
-  void _process_modification() override;
+  void _process_modification(double p_delta) override;
 
 private:
   Transform3D _get_posed_source_transform(const CPPConstraint &c);
@@ -88,6 +87,5 @@ private:
                                   const Basis &rest_basis);
 };
 
-} // namespace godot
 
 #endif // VRM_CONSTRAINT_SIMULATOR_H

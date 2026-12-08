@@ -3,13 +3,12 @@
 
 #include "spring_bone_types.h"
 
-#include <godot_cpp/classes/immediate_mesh.hpp>
-#include <godot_cpp/variant/color.hpp>
-#include <godot_cpp/variant/transform3d.hpp>
+#include "scene/resources/immediate_mesh.h"
+#include "core/math/color.h"
+#include "core/math/transform_3d.h"
 
 #include <vector>
 
-namespace godot {
 class Skeleton3D;
 
 namespace SpringBoneGizmo {
@@ -34,6 +33,5 @@ void draw_gizmo(ImmediateMesh *mesh, Skeleton3D *skel,
 
 } // namespace SpringBoneGizmo
 
-} // namespace godot
 
 #endif // SPRING_BONE_GIZMO_H

@@ -1,9 +1,8 @@
 #ifndef SPRING_BONE_WIND_H
 #define SPRING_BONE_WIND_H
 
-#include <godot_cpp/variant/vector3.hpp>
+#include "core/math/vector3.h"
 
-namespace godot {
 
 namespace SpringBoneWind {
 
@@ -23,6 +22,5 @@ Vector3 compute_wind_force(const WindParams &params,
 
 } // namespace SpringBoneWind
 
-} // namespace godot
 
 #endif // SPRING_BONE_WIND_H

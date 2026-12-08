@@ -6,9 +6,8 @@
 #include "spring_bone_util.h"
 #include "vrm_spring_bone_simulation.h"
 
-#include <godot_cpp/classes/skeleton3d.hpp>
+#include "scene/3d/skeleton_3d.h"
 
-namespace godot {
 
 void VRMSpringBoneSimulation::_reset_chains(
     Skeleton3D *skel, const Transform3D &skel_global_inv) {
@@ -192,5 +191,3 @@ void VRMSpringBoneSimulation::_simulate_chains(
     }
   }
 }
-
-} // namespace godot

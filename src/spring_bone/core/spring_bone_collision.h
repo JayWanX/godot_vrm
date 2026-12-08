@@ -1,11 +1,10 @@
 #ifndef SPRING_BONE_COLLISION_H
 #define SPRING_BONE_COLLISION_H
 
-#include <godot_cpp/variant/vector3.hpp>
+#include "core/math/vector3.h"
 
 #include <vector>
 
-namespace godot {
 
 namespace SpringBoneCollision {
 
@@ -64,6 +63,5 @@ Vector3 resolve_all_colliders(const Vector3 &tail, const Vector3 &origin,
 
 } // namespace SpringBoneCollision
 
-} // namespace godot
 
 #endif // SPRING_BONE_COLLISION_H
