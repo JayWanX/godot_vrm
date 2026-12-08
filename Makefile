@@ -1,38 +1,12 @@
-.PHONY: build build-release test clean format lint build-linux build-windows build-macos build-all build-release-all
+.PHONY: test format lint check
 
-build: build-linux
-
-build-release: build-release-linux
-
-build-linux:
-	scons platform=linux target=template_debug -j$(shell nproc)
-
-build-release-linux:
-	scons platform=linux target=template_release -j$(shell nproc)
-
-build-windows:
-	-scons platform=windows target=template_debug -j$(shell nproc)
-
-build-release-windows:
-	-scons platform=windows target=template_release -j$(shell nproc)
-
-build-macos:
-	-scons platform=macos target=template_debug -j$(shell nproc)
-
-build-release-macos:
-	-scons platform=macos target=template_release -j$(shell nproc)
-
-build: build-linux build-windows build-macos
-
-release: build-release-linux build-release-windows build-release-macos
+# 本模块是 Godot 原生 C++ 引擎模块，随引擎一同编译，不能独立构建。
+# 编译方式：把本目录放到引擎的 custom_modules（或 modules/）下，然后从引擎源码根执行
+#   scons platform=<平台> target=<editor|template_debug|template_release>
+# 或由 CI 按 .github/ci-contract.json 的 build.modules 声明注入后构建。
 
 test:
 	godot --headless -s tests/test_runner.gd
-
-clean:
-	find src/ -name "*.o" -o -name "*.os" -o -name "*.obj" | xargs -r rm -f
-	rm -rf .sconsign.dblite
-	rm -f addons/vrm/bin/libvrm_physics.*
 
 format:
 	find src/ -name "*.cpp" -o -name "*.h" | xargs -r clang-format -i
@@ -43,4 +17,4 @@ lint:
 	find addons/ tests/ -name "*.gd" | xargs -r gdformat --check
 	gdlint addons/ tests/
 
-check: format lint build-linux test
+check: format lint test

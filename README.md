@@ -64,7 +64,7 @@
 
 | Improvement | Description |
 |---|---|
-| **C++ Physics** | Spring bones and node constraints rewritten in C++ (GDExtension) for massive performance gains |
+| **C++ Physics** | Spring bones and node constraints rewritten in C++ as a native engine module for massive performance gains |
 | **Wind Support** | Directional and turbulent wind simulation for spring bones |
 | **Environment Collision** | Spring bones can collide with Godot's physics bodies (capsule queries) |
 | **Editor Gizmos** | Visualize spring bone colliders and radius directly in the 3D viewport |
@@ -172,7 +172,7 @@ In the debug images above:
 
 | Feature                   | Status | Details                                                                |
 | ------------------------- | :----: | ---------------------------------------------------------------------- |
-| Core Physics              |   ✅   | High-performance C++ GDExtension physics                               |
+| Core Physics              |   ✅   | High-performance C++ native engine module                              |
 | Wind Support              |   ✅   | Direction, strength, turbulence, frequency                             |
 | Environment Collision     |   ✅   | Capsule queries against Godot's physics environment. Can be toggled.   |
 | Group Multipliers         |   ✅   | Per-instance hit radius scaling for specific groups (e.g. Hair, Skirt) |
